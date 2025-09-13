@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Encode_Sans} from "next/font/google";
+import '@fortawesome/fontawesome-free/css/all.css'
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { Toaster } from "@/components/ui/sonner"
+ 
 import "./globals.css";
+import { Nanebar } from './_component/navbar/Navbar';
+ 
+const Encode_Sansfont=Encode_Sans({
+  subsets:["latin"],
+  weight:["100","400","900"]
+})
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +27,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${ Encode_Sansfont.className}`}
       >
+       <Nanebar/>
+       <main>
         {children}
+       </main>
+       <Toaster />
+       <footer/>
       </body>
     </html>
   );
